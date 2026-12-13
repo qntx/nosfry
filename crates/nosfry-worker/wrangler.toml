@@ -7,7 +7,7 @@ compatibility_date = "2026-10-01"
 # The workspace release profile strips symbols, which would drop the
 # `target_features` section wasm-bindgen reads, so the build keeps it.
 [build]
-command = "export CARGO_PROFILE_RELEASE_STRIP=false && cargo install -q worker-build --locked --version 0.8.7 --root ../../target/worker-build && ../../target/worker-build/bin/worker-build --release"
+command = "cargo install -q worker-build --locked --version 0.8.7 --root ../../target/worker-build && CARGO_PROFILE_RELEASE_STRIP=false ../../target/worker-build/bin/worker-build --release"
 
 [durable_objects]
 bindings = [{ name = "RELAY", class_name = "RelayObject" }]
