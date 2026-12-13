@@ -673,7 +673,7 @@ CC_wasm32_unknown_unknown="$(brew --prefix llvm)/bin/clang" \
 
 # black-box protocol suite against both editions
 crates/nosfry-conformance/run.sh native
-crates/nosfry-conformance/run.sh worker      # worker-build 0.8.7, Node, wrangler 4.150.0
+crates/nosfry-conformance/run.sh worker      # Node, wrangler 4.150.0
 
 # crash recovery: kill -9 cycles
 NOSFRY_CRASH_CYCLES=60 cargo test -p nosfry --test crash
