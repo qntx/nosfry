@@ -34,7 +34,7 @@ jobs:
       - run: npx --yes @taplo/cli@0.7.0 fmt --check
 
   ci:
-    uses: qntx/workflows/.github/workflows/ci-rust.yml@b1a930e790044f34f06bd5e1e0ede9e7dd5fa122 # v2.13.1
+    uses: qntx/workflows/.github/workflows/ci-rust.yml@17df48621f924b8405a6b105e1cbe335563f37b6 # v3.1.0
     permissions:
       contents: read
     with:
@@ -101,7 +101,7 @@ jobs:
 
   fuzz:
     needs: toolchain
-    uses: qntx/workflows/.github/workflows/ci-rust-fuzz.yml@b1a930e790044f34f06bd5e1e0ede9e7dd5fa122 # v2.13.1
+    uses: qntx/workflows/.github/workflows/ci-rust-fuzz.yml@17df48621f924b8405a6b105e1cbe335563f37b6 # v3.1.0
     permissions:
       contents: read
     with:
@@ -139,10 +139,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Install the wasm32 target and worker-build
-        run: |
-          rustup target add wasm32-unknown-unknown
-          cargo install worker-build --version 0.8.7 --locked
+      - name: Install the wasm32 target
+        run: rustup target add wasm32-unknown-unknown
       - name: Run the conformance suite against the Workers edition
         env:
           CC_wasm32_unknown_unknown: clang
