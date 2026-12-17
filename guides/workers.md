@@ -14,18 +14,16 @@ What makes it a preview:
   Durable Object (10 GB of SQLite, one thread, 128 MB of memory). Its
   sustained write rate and its connection limit have not been measured.
 - **Idle WebSockets close after about 100 s** (see Deploy below).
-- `worker` 0.8.7, the workers-rs crate it is built on, depends on chrono,
-  which is unmaintained (RUSTSEC-2026-0543); the native relay does not link
-  it.
+- `worker`, the workers-rs crate it is built on, depends on chrono, which is
+  unmaintained (RUSTSEC-2026-0543); the native relay does not link it.
 
 ## Toolchain
 
 - Rust with the `wasm32-unknown-unknown` target.
 - A clang that targets wasm32, exported as `CC_wasm32_unknown_unknown` (for example `"$(brew --prefix llvm)/bin/clang"`), for libsecp256k1.
-- `worker-build` 0.8.7 (`cargo install worker-build --version 0.8.7 --locked`).
 - Node and wrangler 4.150.0 (`npx --yes wrangler@4.150.0`).
 
-`crates/nosfry-worker/wrangler.toml` declares the `RELAY` Durable Object binding and its SQLite migration. Its build command keeps the `target_features` section that wasm-bindgen needs.
+`crates/nosfry-worker/wrangler.toml` declares the `RELAY` Durable Object binding and its SQLite migration. Its build command installs the pinned `worker-build` into `target/worker-build` and runs that binary; no global installation is needed. The command keeps the `target_features` section that wasm-bindgen needs.
 
 ## Configuration
 
