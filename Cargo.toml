@@ -49,7 +49,7 @@ tor-cell      = "=0.48.0"
 tor-hsservice = "=0.48.0"
 tor-keymgr    = "=0.48.0"
 tor-proto     = "=0.48.0"
-tor-rtcompat  = "=0.48.0"
+tor-rtcompat  = "=0.49.0"
 safelog       = "=0.10.1"
 
 # iroh transport (nosfry feature "iroh" only)
