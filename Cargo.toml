@@ -46,7 +46,7 @@ negentropy = "=0.5.3"
 # Embedded onion service (nosfry feature "onion" only)
 arti-client   = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls", "onion-service-service", "static-sqlite"] }
 tor-cell      = "=0.48.0"
-tor-hsservice = "=0.48.0"
+tor-hsservice = "=0.49.0"
 tor-keymgr    = "=0.48.0"
 tor-proto     = "=0.48.0"
 tor-rtcompat  = "=0.48.0"
