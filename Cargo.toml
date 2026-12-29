@@ -79,7 +79,7 @@ toml               = "1.2.2"
 tracing            = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
 tokio-util         = { version = "0.7.20", features = ["rt"] }
-rlimit             = "0.11.0"
+rlimit             = "0.12.0"
 socket2            = "0.6"
 
 # Sync client (native only)
