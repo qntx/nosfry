@@ -17,11 +17,11 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
-      # Held at 0.40.x: tor-dirmgr 0.48 (Arti, onion feature) requires
-      # rusqlite >=0.36, <0.41 and the workspace links one
+      # Held below 0.43: tor-dirmgr 0.49 (Arti, onion feature) requires
+      # rusqlite >=0.36, <0.43 and the workspace links one
       # libsqlite3-sys. Drop this with the pin (qntx/nosfry#116).
       - dependency-name: "rusqlite"
-        versions: [">= 0.41"]
+        versions: [">= 0.43"]
   - package-ecosystem: "docker"
     directories:
       - "/"

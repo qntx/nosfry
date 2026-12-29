@@ -371,7 +371,7 @@ async fn log_status(
 fn is_begin(request: &tor_hsservice::StreamRequest) -> bool {
     matches!(
         request.request(),
-        IncomingStreamRequest::Begin(begin) if begin.port() == VIRT_PORT
+        IncomingStreamRequest::Begin(begin) if begin.port().get() == VIRT_PORT
     )
 }
 
