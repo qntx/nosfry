@@ -27,7 +27,6 @@ project's [MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE) terms.
 | clang with wasm32        | `CC_wasm32_unknown_unknown`, for libsecp256k1 (e.g. `brew install llvm`)                     |
 | `cargo-deny`             | License, ban, and advisory checks                                                            |
 | Node                     | `npx` runs taplo and wrangler                                                                |
-| `worker-build` 0.8.7     | Workers edition builds (`cargo install worker-build --version 0.8.7 --locked`)               |
 | `just`                   | Optional task runner (`Justfile`)                                                            |
 
 ## Local gate

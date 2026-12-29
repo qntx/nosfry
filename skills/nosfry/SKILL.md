@@ -5,8 +5,7 @@ description: >-
   Workers. Use when the user asks to run, configure, or operate a Nostr
   relay; export/import/scan/delete stored events; compact the database; tune
   rate limits, filter validation, NIP-42 read auth, the NIP-86 management
-  API, limits, or relay info; or run the Workers edition with worker-build
-  and wrangler.
+  API, limits, or relay info; or run the Workers edition with wrangler.
 ---
 
 # nosfry — Nostr relay in Rust
@@ -106,10 +105,10 @@ nosfry compact nosfry-db-compacted           # offline compaction to a new file
 
 `crates/nosfry-worker` builds the same relay as a Workers bundle: a
 `RelayObject` Durable Object (SQLite storage class, migration tag `v1`)
-bound as `RELAY`. Build with `worker-build --release` — the workspace
-release profile keeps `target_features` un-stripped
-(`CARGO_PROFILE_RELEASE_STRIP=false`) and needs a wasm32-capable clang via
-`CC_wasm32_unknown_unknown` (e.g. `$(brew --prefix llvm)/bin/clang`).
-Local run: `npx --yes wrangler@4.150.0 dev --local` from the crate dir;
+bound as `RELAY`. The workspace release profile keeps `target_features`
+un-stripped (`CARGO_PROFILE_RELEASE_STRIP=false`) and the build needs a
+wasm32-capable clang via `CC_wasm32_unknown_unknown` (e.g.
+`$(brew --prefix llvm)/bin/clang`). Local run:
+`npx --yes wrangler@4.150.0 dev --local` from the crate dir;
 `crates/nosfry-conformance/run.sh worker` runs the black-box conformance
-suite against it (needs `worker-build` 0.8.7 and Node).
+suite against it (needs Node).

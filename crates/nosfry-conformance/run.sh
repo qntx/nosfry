@@ -315,7 +315,7 @@ service = "nosfry-policy"
 EOF
         (
             cd "$root/crates/nosfry-worker"
-            # worker-build needs a wasm32-capable clang.
+            # The Worker build needs a wasm32-capable clang.
             if [ -z "${CC_wasm32_unknown_unknown:-}" ]; then
                 if brew_prefix="$(brew --prefix llvm 2>/dev/null)"; then
                     CC_wasm32_unknown_unknown="$brew_prefix/bin/clang"

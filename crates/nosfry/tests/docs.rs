@@ -1,4 +1,4 @@
-//! Documentation consistency tests: README's supported-NIP table
+//! Documentation consistency tests: the supported-NIP guide table
 //! against the NIP-11 the relay advertises, the configuration
 //! reference against `nosfry.example.toml`, and every TOML block in
 //! the guides against `Config::load`.
@@ -33,15 +33,15 @@ fn repo_root() -> PathBuf {
         .to_owned()
 }
 
-/// One row of README's `## Supported NIPs` table: the NIP number and
+/// One row of the supported-NIP guide table: the NIP number and
 /// the exact condition string from the Advertised column.
-fn readme_nip_table() -> Vec<(u16, String)> {
-    let text = std::fs::read_to_string(repo_root().join("README.md")).unwrap();
+fn guide_nip_table() -> Vec<(u16, String)> {
+    let text = std::fs::read_to_string(repo_root().join("guides/supported-nips.md")).unwrap();
     let mut inside = false;
     let mut rows = Vec::new();
     for line in text.lines() {
-        if line.starts_with("## ") {
-            inside = line == "## Supported NIPs";
+        if line.starts_with("# ") {
+            inside = line == "# Supported NIPs";
             continue;
         }
         if !inside || !line.starts_with("| [") {
@@ -58,7 +58,7 @@ fn readme_nip_table() -> Vec<(u16, String)> {
     }
     assert!(
         !rows.is_empty(),
-        "README's Supported NIPs table parsed to no rows"
+        "the supported-NIP guide table parsed to no rows"
     );
     rows
 }
@@ -92,7 +92,7 @@ fn enabling(condition: &str, admin_hex: &str) -> Vec<(&'static str, String)> {
         "when `relay.management.admins` is set" => {
             vec![("relay.management", format!("admins = [\"{admin_hex}\"]"))]
         }
-        other => panic!("README's supported-nip condition is unknown to this test: {other:?}"),
+        other => panic!("the supported-NIP guide condition is unknown to this test: {other:?}"),
     }
 }
 
@@ -179,9 +179,9 @@ async fn advertised(lines: &[(&'static str, String)]) -> BTreeSet<u16> {
 }
 
 #[tokio::test]
-async fn readme_nip_table_matches_the_relay() {
+async fn guide_nip_table_matches_the_relay() {
     let admin_hex = faster_hex::hex_string(&common::key(1).x_only_public_key().0.to_byte_array());
-    let rows = readme_nip_table();
+    let rows = guide_nip_table();
     let always: BTreeSet<u16> = rows
         .iter()
         .filter(|(_, condition)| condition == "always")

@@ -26,8 +26,7 @@ CC_wasm32_unknown_unknown="$(brew --prefix llvm)/bin/clang" \
 ```
 
 Black-box conformance suite (same cases against both editions; the
-worker run needs `worker-build` 0.8.7 and Node, and uses wrangler
-4.150.0 through `npx`):
+worker run needs Node and uses wrangler 4.150.0 through `npx`):
 
 ```bash
 crates/nosfry-conformance/run.sh native
