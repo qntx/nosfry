@@ -24,8 +24,8 @@ nosfry-sql     = { path = "crates/nosfry-sql", version = "0.4.0" }
 serde      = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.151", features = ["raw_value"] }
 heed       = { version = "0.23", default-features = false }
-# Held at 0.40.x: Arti 0.48 tor-dirmgr needs rusqlite <0.41 (qntx/nosfry#116).
-rusqlite  = "0.40.2"
+# Held below 0.43: Arti 0.49 tor-dirmgr needs rusqlite <0.43 (qntx/nosfry#116).
+rusqlite  = "0.42.0"
 tempfile  = "3.24"
 thiserror = "2.0.21"
 
@@ -44,12 +44,12 @@ getrandom = "0.4"
 negentropy = "=0.5.3"
 
 # Embedded onion service (nosfry feature "onion" only)
-arti-client   = { version = "=0.48.0", default-features = false, features = ["tokio", "rustls", "onion-service-service", "static-sqlite"] }
-tor-cell      = "=0.48.0"
-tor-hsservice = "=0.48.0"
-tor-keymgr    = "=0.48.0"
-tor-proto     = "=0.48.0"
-tor-rtcompat  = "=0.48.0"
+arti-client   = { version = "=0.49.0", default-features = false, features = ["tokio", "rustls", "onion-service-service", "static-sqlite"] }
+tor-cell      = "=0.49.0"
+tor-hsservice = "=0.49.0"
+tor-keymgr    = "=0.49.0"
+tor-proto     = "=0.49.0"
+tor-rtcompat  = "=0.49.0"
 safelog       = "=0.10.2"
 
 # iroh transport (nosfry feature "iroh" only)
