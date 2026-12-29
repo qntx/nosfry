@@ -100,14 +100,15 @@ is part of the cargo workspace: `bench/nosfry-bench` is excluded in the root
 ## Environment
 
 The scripts run inside the Linux container built from `linux/Dockerfile`:
-Ubuntu 24.04, JDK 21, Rust, and strfry's build dependencies. Relays are
+Ubuntu 24.04, JDK 25, Rust, and strfry's build dependencies. Relays are
 pinned to cores 0-3 (`strfry-pinned.sh`, `linux/relays/nosfry.sh`) and harnesses to
 cores 4-9, so a 10-core machine is expected. Check `nproc` first; the
 scripts do not.
 
 ## Setup
 
-Build relayBench on the host (JDK 21), once:
+Build relayBench on the host (JDK 21; the pinned harness targets JVM 21 and
+runs on the container's newer JDK), once:
 
 ```bash
 git clone https://github.com/vitorpamplona/amethyst && cd amethyst
