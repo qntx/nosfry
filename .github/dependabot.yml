@@ -1,7 +1,8 @@
 # Version updates. A release must be at least seven days old before
 # Dependabot proposes it (the repository's supply-chain rule); security
-# updates are not delayed. A maintainer reviews each Dependabot pull
-# request (changelog read) and adds it to the merge queue manually.
+# updates are not delayed. The daily Dependabot workflow squash-merges
+# grouped patch/minor pull requests only after every required check is
+# green; maintainers review majors and security-sensitive migrations.
 
 version: 2
 updates:
